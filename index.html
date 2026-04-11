@@ -87,13 +87,17 @@
 
   <section class="panel" id="admin-panel">
     <div class="panel-head">
-      <div><h3>Excel Upload Admin</h3><p class="muted" style="margin-top:6px">For GitHub Pages or Netlify, upload Excel files once in your repo root (or /data). Everyone using your public link will get shared data automatically. This panel is optional for local override.</p></div>
+      <div><h3>Excel Upload Admin</h3><p class="muted" style="margin-top:6px">For GitHub Pages or Netlify, upload Excel files once in your repo root (or /data). Everyone using your public link will get shared data automatically. Required filenames: <strong>australia.xlsx</strong>, <strong>newzealand.xlsx</strong>, <strong>usa.xlsx</strong>, <strong>canada.xlsx</strong>. This panel is optional for local override.</p></div>
       <button class="text-btn" type="button" onclick="closeAdminPanels()">Close</button>
     </div>
     <div class="panel-grid">
       <div class="mini">
         <div class="mini-top"><h4>Admin Lock</h4><span class="state unlocked" id="lock-state">Open</span></div>
         <p>Set or change the password for the admin panel. After refresh, only the admin panel will ask for this password before opening.</p>
+        <div class="field-group">
+          <label for="current-password">Current Password</label>
+          <input id="current-password" type="password" placeholder="Enter current password (if set)">
+        </div>
         <div class="field-group">
           <label for="new-password">New Password</label>
           <input id="new-password" type="password" placeholder="Enter new password">
