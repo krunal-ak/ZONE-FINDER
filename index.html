@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep International Courier - Zone Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif;background:#08111f;color:#eef4ff;background-image:radial-gradient(circle at top left,rgba(249,115,22,.16),transparent 28%),radial-gradient(circle at bottom right,rgba(59,130,246,.14),transparent 26%)}.page{max-width:1120px;margin:0 auto;padding:0 18px 28px}header,.card,.panel{background:rgba(15,23,39,.94);border:1px solid #22304a;border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.28)}header{margin-top:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f97316,#fb923c);font-family:'Syne',sans-serif;font-weight:800}.brand h1{font-family:'Syne',sans-serif;font-size:1.05rem;letter-spacing:-.02em}.brand p,.muted,.hint,.note{color:#94a3b8}.brand p{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;margin-top:3px}.header-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.pill,.text-btn,.tab,.file-btn,.save-btn,.clear-btn,.primary{border:none;border-radius:14px;padding:11px 15px;font:700 .84rem 'DM Sans',sans-serif}.pill{background:#162235;border:1px solid #22304a;color:#eef4ff;text-decoration:none}.primary,.save-btn{background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;cursor:pointer}.text-btn,.tab,.file-btn,.clear-btn{background:#162235;border:1px solid #22304a;color:#c5d1e4;cursor:pointer}.clear-btn{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.24);color:#fecaca}.hero{padding:34px 6px 22px}.badge{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid rgba(249,115,22,.28);background:rgba(249,115,22,.1);color:#fb923c;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.hero h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.2rem);line-height:1.03;max-width:760px;margin-top:16px;letter-spacing:-.04em}.hero h2 span{background:linear-gradient(90deg,#f97316,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:700px;margin-top:12px;color:#94a3b8}.panel{padding:18px;margin-bottom:18px;display:none}.panel.open{display:block}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.panel-head h3{font-family:'Syne',sans-serif;font-size:1.1rem}.panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{background:#121d2f;border:1px solid #22304a;border-radius:18px;padding:16px}.mini-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.mini-top h4{font-size:1rem}.state{padding:6px 10px;border-radius:999px;font-size:.72rem;font-weight:700;text-transform:uppercase}.state.empty{background:rgba(239,68,68,.12);color:#fecaca}.state.session{background:rgba(245,158,11,.12);color:#fde68a}.state.saved{background:rgba(34,197,94,.12);color:#bbf7d0}.state.public{background:rgba(59,130,246,.14);color:#bfdbfe}.mini p{margin-top:10px;font-size:.82rem;color:#94a3b8;line-height:1.5}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.stat{background:#0d1728;border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:11px 12px}.stat span{display:block;font-size:.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}.stat strong{display:block;margin-top:4px}.toggle{display:flex;gap:6px;justify-content:center;background:rgba(255,255,255,.03);border:1px solid #22304a;border-radius:18px;padding:6px;width:max-content;margin:0 auto 18px}.tab.active{background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;border-color:transparent}.card{padding:22px}.label{font-size:.78rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.search-row{display:flex;gap:10px;margin-top:14px}.search-row input{flex:1;border:1.5px solid #22304a;border-radius:16px;background:#0b1423;color:#eef4ff;padding:16px 18px;font:500 1rem 'DM Sans',sans-serif}.search-row input:focus{outline:none;border-color:#f97316}.hint{margin-top:10px;font-size:.82rem}.status{margin-top:14px;padding:13px 15px;border-radius:16px;background:#122034;border:1px solid #22304a;font-size:.88rem}.status.warn{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.24);color:#fecaca}.status.ok{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.2);color:#bbf7d0}.results{display:none;margin-top:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}.count{font-size:.84rem;color:#94a3b8}.banner{padding:16px 18px;border-radius:18px;border:1px solid #22304a;background:#122034;margin-bottom:14px}.banner.zone1{border-color:rgba(34,197,94,.25)}.banner.zone2{border-color:rgba(59,130,246,.25)}.banner.zone3{border-color:rgba(139,92,246,.25)}.banner.zone4{border-color:rgba(239,68,68,.25)}.banner h3{font-family:'Syne',sans-serif;font-size:1rem}.banner p{margin-top:6px;color:#94a3b8;font-size:.9rem}.warnbox{margin-top:10px;padding:11px 12px;border-radius:14px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.2);color:#fecaca;font-size:.82rem}.table{overflow:auto;border:1px solid #22304a;border-radius:18px}.table table{width:100%;border-collapse:collapse}.table th,.table td{padding:14px 16px;text-align:left}.table th{font-size:.74rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.03)}.table td{border-top:1px solid rgba(255,255,255,.05);font-size:.9rem}.code{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(59,130,246,.12);font-family:monospace}.zone{display:inline-flex;align-items:center;gap:8px;font-weight:700}.dot{width:9px;height:9px;border-radius:50%}.tag{display:inline-block;padding:5px 9px;border-radius:999px;font-size:.76rem;font-weight:700}.tag.ok{background:rgba(34,197,94,.14);color:#bbf7d0}.tag.warn{background:rgba(239,68,68,.14);color:#fecaca}.tag.remote{background:rgba(249,115,22,.14);color:#fdba74}.empty{padding:36px 18px;text-align:center;color:#94a3b8}.legend{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.legend .mini strong{display:flex;align-items:center;gap:8px}.footer{margin-top:18px;text-align:center;color:#94a3b8;font-size:.82rem}@media(max-width:860px){.panel-grid,.legend,.stats{grid-template-columns:1fr 1fr}}@media(max-width:700px){header,.panel-head,.top,.search-row{flex-direction:column;align-items:stretch}.panel-grid,.legend,.stats{grid-template-columns:1fr}.toggle{width:100%}.tab{flex:1}}
+ </style>
+<style>
+.panel-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.state.locked{background:rgba(239,68,68,.12);color:#fecaca}
+.state.unlocked{background:rgba(34,197,94,.12);color:#bbf7d0}
+.brand-showcase{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:center;background:rgba(15,23,39,.94);border:1px solid #22304a;border-radius:28px;padding:24px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.brand-logo-frame{background:linear-gradient(180deg,#fff,#f5f5f5);border-radius:24px;padding:18px;display:flex;align-items:center;justify-content:center;min-height:280px}
+.brand-logo-frame img{width:100%;max-width:250px;height:auto;display:block}
+.brand-copy-block h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);line-height:1.02;letter-spacing:-.04em}
+.brand-copy-block p{margin-top:12px;color:#94a3b8;font-size:1rem;max-width:560px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.detail-item{background:#121d2f;border:1px solid #22304a;border-radius:18px;padding:14px 15px}
+.detail-item span{display:block;font-size:.73rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em}
+.detail-item strong,.detail-item a{display:block;margin-top:6px;color:#eef4ff;text-decoration:none;font-size:.96rem}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.social-row a{background:#162235;border:1px solid #22304a;color:#eef4ff;text-decoration:none;border-radius:999px;padding:10px 14px;font-size:.84rem;font-weight:700}
+.dashboard-locked{display:none}
+.field-group{margin-top:14px}
+.field-group label{display:block;font-size:.76rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.field-group input{width:100%;border:1.5px solid #22304a;border-radius:14px;background:#0b1423;color:#eef4ff;padding:13px 14px;font:500 .95rem 'DM Sans',sans-serif}
+.field-group input:focus{outline:none;border-color:#f97316}
+.input-btn{background:#162235;border:1px solid #22304a;color:#c5d1e4;cursor:pointer}
+.warnbox.remote{background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.24);color:#fdba74}
+@media(max-width:960px){.panel-grid,.detail-grid{grid-template-columns:1fr 1fr}.brand-showcase{grid-template-columns:240px 1fr}}
+@media(max-width:720px){.panel-grid,.detail-grid,.brand-showcase{grid-template-columns:1fr}.brand-logo-frame{min-height:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand"><div class="mark">DC</div><div><h1>Deep International Courier</h1><p>Zone Finder</p></div></div>
+    <div class="header-tools">
+      <a class="pill" href="tel:+919016343442">+91 90163 43442</a>
+      <a class="pill" href="https://www.deepcourier.net" target="_blank" rel="noopener noreferrer">deepcourier.net</a>
+      <button class="primary" id="admin-open-btn" type="button" onclick="openAdminArea()">Admin Panel</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="brand-showcase">
+      <div class="brand-logo-frame">
+        <img src="deep-logo.jpg" alt="Deep International Courier logo">
+      </div>
+      <div class="brand-copy-block">
+        <div class="badge">Deep International Courier</div>
+        <h2>Global courier support with fast zone lookup and branch assistance</h2>
+        <p>Use the dashboard to search zones, contact the team, and manage the latest shipping zone Excel files securely.</p>
+        <div class="detail-grid">
+          <div class="detail-item"><span>Business Name</span><strong>Deep International Courier</strong></div>
+          <div class="detail-item"><span>Contact Number</span><a href="tel:+919016343442">+91 90163 43442</a></div>
+          <div class="detail-item"><span>Branches</span><strong>Ahmedabad | Surat | USA</strong></div>
+          <div class="detail-item"><span>Website</span><a href="https://www.deepcourier.net" target="_blank" rel="noopener noreferrer">www.deepcourier.net</a></div>
+        </div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/deep_international_courier" target="_blank" rel="noopener noreferrer">Instagram: deep_international_courier</a>
+          <a href="https://www.facebook.com/deep_international_courier" target="_blank" rel="noopener noreferrer">Facebook: deep_international_courier</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="unlock-panel">
+    <div class="panel-head">
+      <div><h3>Unlock Admin Panel</h3><p class="muted" style="margin-top:6px">Enter the admin password to continue.</p></div>
+      <button class="text-btn" type="button" onclick="closeAdminPanels()">Close</button>
+    </div>
+    <div class="mini" style="max-width:420px">
+      <div class="field-group">
+        <label for="unlock-password">Admin Password</label>
+        <input id="unlock-password" type="password" placeholder="Enter password">
+      </div>
+      <div class="row">
+        <button class="primary" type="button" onclick="unlockAdmin()">Unlock</button>
+      </div>
+      <div class="note" id="unlock-note" style="margin-top:12px">Enter the saved admin password to open the panel.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="admin-panel">
+    <div class="panel-head">
+      <div><h3>Excel Upload Admin</h3><p class="muted" style="margin-top:6px">For GitHub Pages or Netlify, upload Excel files once in your repo root (or /data). Everyone using your public link will get shared data automatically. This panel is optional for local override.</p></div>
+      <button class="text-btn" type="button" onclick="closeAdminPanels()">Close</button>
+    </div>
+    <div class="panel-grid">
+      <div class="mini">
+        <div class="mini-top"><h4>Admin Lock</h4><span class="state unlocked" id="lock-state">Open</span></div>
+        <p>Set or change the password for the admin panel. After refresh, only the admin panel will ask for this password before opening.</p>
+        <div class="field-group">
+          <label for="new-password">New Password</label>
+          <input id="new-password" type="password" placeholder="Enter new password">
+        </div>
+        <div class="field-group">
+          <label for="confirm-password">Confirm Password</label>
+          <input id="confirm-password" type="password" placeholder="Confirm password">
+        </div>
+        <div class="row">
+          <button class="input-btn" type="button" onclick="saveAdminPassword()">Save Password</button>
+          <button class="clear-btn" type="button" onclick="removeAdminPassword()">Remove Password</button>
+        </div>
+        <div class="note" id="lock-note" style="margin-top:12px">No password is set right now.</div>
+      </div>
+      <div class="mini">
+        <div class="mini-top"><h4>Australia Data</h4><span class="state empty" id="badge-au">Empty</span></div>
+        <p>Expected columns: PostCode, Suburb, Zone, and optional No Service.</p>
+        <input id="file-au" type="file" accept=".xlsx,.xls" hidden onchange="pickFile(event,'au')">
+        <div class="row">
+          <button class="file-btn" type="button" onclick="openPicker('au')">Choose Excel</button>
+          <button class="save-btn" id="save-au" type="button" onclick="saveData('au')" disabled>Save</button>
+          <button class="clear-btn" type="button" onclick="clearData('au')">Clear</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Active</span><strong id="active-au">0</strong></div>
+          <div class="stat"><span>Saved</span><strong id="saved-au">0</strong></div>
+        </div>
+        <div class="note" id="note-au" style="margin-top:12px">No Australia file loaded.</div>
+      </div>
+      <div class="mini">
+        <div class="mini-top"><h4>New Zealand Data</h4><span class="state empty" id="badge-nz">Empty</span></div>
+        <p>Expected columns: POSTCODE, Town, and Zone.</p>
+        <input id="file-nz" type="file" accept=".xlsx,.xls" hidden onchange="pickFile(event,'nz')">
+        <div class="row">
+          <button class="file-btn" type="button" onclick="openPicker('nz')">Choose Excel</button>
+          <button class="save-btn" id="save-nz" type="button" onclick="saveData('nz')" disabled>Save</button>
+          <button class="clear-btn" type="button" onclick="clearData('nz')">Clear</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Active</span><strong id="active-nz">0</strong></div>
+          <div class="stat"><span>Saved</span><strong id="saved-nz">0</strong></div>
+        </div>
+        <div class="note" id="note-nz" style="margin-top:12px">No New Zealand file loaded.</div>
+      </div>
+      <div class="mini">
+        <div class="mini-top"><h4>USA Data</h4><span class="state empty" id="badge-us">Empty</span></div>
+        <p>Expected layout: repeated Dest ZIP and Zone column pairs. NA means not available.</p>
+        <input id="file-us" type="file" accept=".xlsx,.xls" hidden onchange="pickFile(event,'us')">
+        <div class="row">
+          <button class="file-btn" type="button" onclick="openPicker('us')">Choose Excel</button>
+          <button class="save-btn" id="save-us" type="button" onclick="saveData('us')" disabled>Save</button>
+          <button class="clear-btn" type="button" onclick="clearData('us')">Clear</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Active</span><strong id="active-us">0</strong></div>
+          <div class="stat"><span>Saved</span><strong id="saved-us">0</strong></div>
+        </div>
+        <div class="note" id="note-us" style="margin-top:12px">No USA file loaded.</div>
+      </div>
+      <div class="mini">
+        <div class="mini-top"><h4>Canada Data</h4><span class="state empty" id="badge-ca">Empty</span></div>
+        <p>Expected columns: Full FSA List and Zone.</p>
+        <input id="file-ca" type="file" accept=".xlsx,.xls" hidden onchange="pickFile(event,'ca')">
+        <div class="row">
+          <button class="file-btn" type="button" onclick="openPicker('ca')">Choose Excel</button>
+          <button class="save-btn" id="save-ca" type="button" onclick="saveData('ca')" disabled>Save</button>
+          <button class="clear-btn" type="button" onclick="clearData('ca')">Clear</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Active</span><strong id="active-ca">0</strong></div>
+          <div class="stat"><span>Saved</span><strong id="saved-ca">0</strong></div>
+        </div>
+        <div class="note" id="note-ca" style="margin-top:12px">No Canada file loaded.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toggle" id="dashboard-toggle">
+    <button class="tab active" id="tab-au" type="button" onclick="setCountry('au')">Australia</button>
+    <button class="tab" id="tab-nz" type="button" onclick="setCountry('nz')">New Zealand</button>
+    <button class="tab" id="tab-us" type="button" onclick="setCountry('us')">USA</button>
+    <button class="tab" id="tab-ca" type="button" onclick="setCountry('ca')">Canada</button>
+  </div>
+
+  <section class="card" id="dashboard-search">
+    <div class="label" id="search-label">Search Australia by postcode, suburb, or zone digit</div>
+    <div class="search-row">
+      <input id="search-input" type="text" placeholder="Examples: 2000, SYDNEY, 2" oninput="onInput()" onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="primary" type="button" onclick="doSearch()">Find Zone</button>
+    </div>
+    <div class="hint" id="hint">Type 3 letters, 2+ postcode digits, or a single zone digit 1-4.</div>
+    <div class="status warn" id="status-box">No Australia data loaded. Open Admin Panel and upload the Excel file first.</div>
+
+    <div class="results" id="results">
+      <div class="top">
+        <div class="count" id="count"></div>
+        <button class="text-btn" type="button" onclick="clearSearch()">Clear Search</button>
+      </div>
+      <div id="banner"></div>
+      <div class="table">
+        <table>
+          <thead><tr id="thead"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="legend" id="dashboard-legend"></section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="text/plain" id="legacy-zone-finder-script">
+const DB='deep-zone-finder-db',STORE='countryData',PASSKEY='deep-zone-admin-pass-v2',ZONE4_REMOTE_NOTE='Zone 4 remote area charge applicable: 1500/- or more.';let current='au',au=[],nz=[],adminUnlocked=false;const pending={au:null,nz:null},source={au:'empty',nz:'empty'},savedCounts={au:0,nz:0};const cname=c=>c==='au'?'Australia':'New Zealand',gdata=c=>c==='au'?au:nz;
+function sdata(c,d,s){if(c==='au')au=d;else nz=d;source[c]=d.length?s:'empty';updateCard(c);updateSearchUi()}
+function hasDb(){return typeof indexedDB!=='undefined'}
+function openDb(){return new Promise((resolve,reject)=>{if(!hasDb()){reject(new Error('IndexedDB is not available in this browser.'));return}const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function dbSave(c,data){const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put({data:data,updatedAt:Date.now()},c);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function dbLoad(c){const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).get(c);req.onsuccess=()=>resolve(req.result&&Array.isArray(req.result.data)?req.result.data:[]);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close();tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function dbClear(c){const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(c);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+function closeAdminPanels(){document.getElementById('admin-panel').classList.remove('open');document.getElementById('unlock-panel').classList.remove('open')}
+function openAdminArea(){closeAdminPanels();if(getPassHash()&&!adminUnlocked){document.getElementById('unlock-panel').classList.add('open');document.getElementById('unlock-password').focus()}else document.getElementById('admin-panel').classList.add('open')}
+function getPassHash(){try{return localStorage.getItem(PASSKEY)||''}catch(e){return''}}
+function hashText(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h+=(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24)}return(h>>>0).toString(16)}
+function setDashboardLockState(){document.getElementById('dashboard-toggle').style.display='flex';document.getElementById('dashboard-search').style.display='block';document.getElementById('dashboard-legend').style.display='grid'}
+function updateLockUi(){const has=!!getPassHash(),btn=document.getElementById('admin-open-btn'),state=document.getElementById('lock-state'),noteBox=document.getElementById('lock-note');if(!has){btn.textContent='Admin Panel';state.className='state unlocked';state.textContent='Open';noteBox.textContent='No admin panel password is set right now.';setDashboardLockState();return}btn.textContent=adminUnlocked?'Admin Panel':'Unlock Admin';state.className='state '+(adminUnlocked?'unlocked':'locked');state.textContent=adminUnlocked?'Unlocked':'Locked';noteBox.textContent=adminUnlocked?'Admin panel password is set and this session is currently unlocked.':'Admin panel password is set. After refresh only the admin panel will ask for the password.';setDashboardLockState()}
+function saveAdminPassword(){const p=document.getElementById('new-password').value.trim(),c=document.getElementById('confirm-password').value.trim();if(p.length<4){document.getElementById('lock-note').textContent='Password must be at least 4 characters.';return}if(p!==c){document.getElementById('lock-note').textContent='Password and confirm password do not match.';return}try{localStorage.setItem(PASSKEY,hashText(p));adminUnlocked=true;document.getElementById('new-password').value='';document.getElementById('confirm-password').value='';document.getElementById('lock-note').textContent='Admin panel password saved successfully.';updateLockUi()}catch(e){document.getElementById('lock-note').textContent='Could not save admin panel password.'}}
+function removeAdminPassword(){try{localStorage.removeItem(PASSKEY)}catch(e){}adminUnlocked=true;document.getElementById('new-password').value='';document.getElementById('confirm-password').value='';document.getElementById('lock-note').textContent='Admin panel password removed.';updateLockUi()}
+function unlockAdmin(){const p=document.getElementById('unlock-password').value;if(!p){document.getElementById('unlock-note').textContent='Enter the password first.';return}if(hashText(p)!==getPassHash()){document.getElementById('unlock-note').textContent='Wrong password.';return}adminUnlocked=true;document.getElementById('unlock-password').value='';document.getElementById('unlock-note').textContent='Admin panel unlocked.';updateLockUi();closeAdminPanels();document.getElementById('admin-panel').classList.add('open')}
+function openPicker(c){if(typeof XLSX==='undefined'){alert('Excel library is not loaded. Please connect to the internet once and reload.');return}document.getElementById('file-'+c).click()}
+function nkey(v){return String(v||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'')}
+function field(row,keys){const want=keys.map(nkey);for(const [k,v] of Object.entries(row||{}))if(want.includes(nkey(k)))return v;return''}
+function zoneNo(v){const m=String(v??'').match(/\d+/);return m?Number(m[0]):NaN}
+function digitsOnly(v){return String(v??'').replace(/\D+/g,'')}
+function pcode(v,last,country){const digits=digitsOnly(v);if(!digits)return last||'';if(country==='au')return digits.padStart(4,'0').slice(-4);const clean=digits.replace(/^0+(?=\d)/,'');return clean||'0'}
+function noSvc(v){return['1','true','yes','y','x','no service','noservice','ns'].includes(String(v??'').trim().toLowerCase())}
+function postcodeMatches(recordPostcode,query,country){const raw=digitsOnly(recordPostcode),want=digitsOnly(query);if(!raw||!want)return false;const recordForms=country==='au'?[raw]:[raw,raw.replace(/^0+(?=\d)/,'')].filter(Boolean);const queryForms=country==='au'?[want]:[want,want.replace(/^0+(?=\d)/,'')].filter(Boolean);return recordForms.some(r=>queryForms.some(q=>r.startsWith(q)))}
+function sortRows(rows){return[...rows].sort((a,b)=>a.zone-b.zone||String(a.postcode).localeCompare(String(b.postcode))||nameOf(a).localeCompare(nameOf(b)))}
+function parseRows(country,rows){if(!Array.isArray(rows)||!rows.length)throw new Error('The Excel file is empty.');let last='';if(country==='au'){const out=rows.map(r=>{const postcode=pcode(field(r,['postcode','post code','post_code']),last,'au');if(postcode)last=postcode;const suburb=String(field(r,['suburb','town','city'])).trim().toUpperCase();const zone=zoneNo(field(r,['zone']));if(!postcode||!suburb||!Number.isFinite(zone))return null;return{postcode,suburb,zone,noService:noSvc(field(r,['no service','noservice','no_service']))}}).filter(Boolean);if(!out.length)throw new Error('Australia file needs PostCode, Suburb, and Zone columns.');return out}const out=rows.map(r=>{const postcode=pcode(field(r,['postcode','post code','post_code']),last,'nz');if(postcode)last=postcode;const town=String(field(r,['town','suburb','city'])).trim().toUpperCase();const zone=zoneNo(field(r,['zone']));if(!postcode||!town||!Number.isFinite(zone))return null;return{postcode,town,zone,noService:false}}).filter(Boolean);if(!out.length)throw new Error('New Zealand file needs POSTCODE, Town, and Zone columns.');return out}
+function normalizeLoadedRows(country,rows){if(!Array.isArray(rows))return[];let last='';if(country==='au')return rows.map(r=>{const postcode=pcode(r&&r.postcode,last,'au');if(postcode)last=postcode;const suburb=String(r&&r.suburb||'').trim().toUpperCase();const zone=zoneNo(r&&r.zone);if(!postcode||!suburb||!Number.isFinite(zone))return null;return{postcode,suburb,zone,noService:!!(r&&r.noService)}}).filter(Boolean);return rows.map(r=>{const postcode=pcode(r&&r.postcode,last,'nz');if(postcode)last=postcode;const town=String((r&&r.town)||(r&&r.suburb)||'').trim().toUpperCase();const zone=zoneNo(r&&r.zone);if(!postcode||!town||!Number.isFinite(zone))return null;return{postcode,town,zone,noService:false}}).filter(Boolean)}
+function note(c,t){document.getElementById('note-'+c).textContent=t}
+function updateCard(c){const live=gdata(c).length,b=document.getElementById('badge-'+c);document.getElementById('active-'+c).textContent=String(live);document.getElementById('saved-'+c).textContent=String(savedCounts[c]);document.getElementById('save-'+c).disabled=source[c]!=='session';b.className='state '+source[c];b.textContent=source[c]==='saved'?'Saved':source[c]==='session'?'Session':'Empty';if(!live&&!pending[c])note(c,'No '+cname(c)+' file loaded.')}
+function pickFile(e,c){const file=e.target.files&&e.target.files[0];if(!file)return;const r=new FileReader();r.onload=x=>{try{const wb=XLSX.read(new Uint8Array(x.target.result),{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{defval:''}),data=parseRows(c,rows);pending[c]={data,file:file.name};sdata(c,data,'session');note(c,'Loaded '+data.length+' records from "'+file.name+'". Search is ready now. Click Save to store it.');setCountry(c)}catch(err){note(c,'Upload failed: '+err.message);document.getElementById('save-'+c).disabled=true}};r.readAsArrayBuffer(file);e.target.value=''}
+function saveData(c){const data=gdata(c);if(!data.length){alert('Load an Excel file first.');return}if(!hasDb()){note(c,'Save is not available in this browser.');return}dbSave(c,data).then(()=>{savedCounts[c]=data.length;source[c]='saved';pending[c]=null;note(c,'Saved '+data.length+' records successfully.');updateCard(c);updateSearchUi();if(current===c)clearSearch()}).catch(err=>note(c,'Save failed: '+err.message))}
+function clearData(c){pending[c]=null;const done=()=>{savedCounts[c]=0;sdata(c,[],'empty');note(c,'All '+cname(c)+' data was cleared.');if(current===c)clearSearch()};if(hasDb())dbClear(c).then(done).catch(done);else done()}
+function loadSaved(){if(!hasDb()){note('au','IndexedDB is not available. Upload works for this session only.');note('nz','IndexedDB is not available. Upload works for this session only.');return Promise.resolve()}return Promise.all(['au','nz'].map(c=>dbLoad(c).then(data=>{const normalized=normalizeLoadedRows(c,data);savedCounts[c]=normalized.length;if(normalized.length){sdata(c,normalized,'saved');note(c,'Loaded '+normalized.length+' saved records from this browser.')}else updateCard(c)}).catch(()=>{sdata(c,[],'empty');note(c,'Saved data could not be read.')})))}
+function setCountry(c){current=c;document.getElementById('tab-au').classList.toggle('active',c==='au');document.getElementById('tab-nz').classList.toggle('active',c==='nz');updateSearchUi();clearSearch()}
+function updateSearchUi(){const live=gdata(current).length,input=document.getElementById('search-input');document.getElementById('search-label').textContent='Search '+cname(current)+' by postcode, '+(current==='au'?'suburb':'town')+', or zone digit';input.placeholder=current==='au'?'Examples: 2000, SYDNEY, 2':'Examples: 110, AUCKLAND, 2';const box=document.getElementById('status-box');if(live){box.className='status ok';box.textContent=cname(current)+' data ready: '+live+' records are '+(source[current]==='saved'?'saved in browser storage.':'loaded for this session.')+' Use search to view matching rows.';document.getElementById('hint').textContent='Type 3 letters, 2+ postcode digits, or a single zone digit 1-4.'}else{box.className='status warn';box.textContent='No '+cname(current)+' data loaded. Open Admin Panel and upload the Excel file first.';document.getElementById('hint').textContent='Open Admin Panel, upload the '+cname(current)+' Excel file, then search.'}}
+function onInput(){const q=document.getElementById('search-input').value.trim(),live=gdata(current).length,h=document.getElementById('hint');if(!live){h.textContent='Open Admin Panel, upload the '+cname(current)+' Excel file, then search.';return}if(!q){h.textContent='Type 3 letters, 2+ postcode digits, or a single zone digit 1-4.';return}if(/^[1-4]$/.test(q)){h.textContent='Press Enter to show only Zone '+q+' results.';return}if(/^\d{2,}$/.test(q)){h.textContent='Press Enter to search by postcode.';return}h.textContent=q.length>=3?'Press Enter to search by place name.':'Type 3 letters, 2+ postcode digits, or a single zone digit 1-4.'}
+function color(z,n){return n?'#ef4444':z===1?'#22c55e':z===2?'#3b82f6':z===3?'#8b5cf6':'#ef4444'}
+function nameOf(r){return current==='au'?r.suburb:r.town}
+function showMsg(msg){document.getElementById('results').style.display='block';document.getElementById('count').textContent='Search message';document.getElementById('banner').innerHTML='<div class="empty">'+msg+'</div>';document.getElementById('thead').innerHTML='';document.getElementById('tbody').innerHTML=''}
+function doSearch(){const q=document.getElementById('search-input').value.trim(),data=gdata(current);if(!data.length){showMsg('No '+cname(current)+' data is loaded yet. Open Admin Panel and upload the Excel file first.');return}if(!q){clearSearch();return}const zoneQuery=/^[1-4]$/.test(q),postQuery=/^\d{2,}$/.test(q),textQuery=q.length>=3;if(!zoneQuery&&!postQuery&&!textQuery){showMsg('Use 3 letters, 2+ postcode digits, or a single zone digit 1-4.');return}let res=[];if(zoneQuery)res=data.filter(r=>Number(r.zone)===Number(q));else if(postQuery)res=data.filter(r=>postcodeMatches(r.postcode,q,current));else{const term=q.toUpperCase();res=data.filter(r=>nameOf(r).includes(term))}renderResults(sortRows(res),q)}
+function statusTag(r){if(r.noService)return'<span class="tag warn">No Service</span>';if(Number(r.zone)===4)return'<span class="tag remote">Remote Charge</span>';return'<span class="tag ok">Available</span>'}
+function renderResults(res,q,options){const meta=options||{},allData=!!meta.allData;document.getElementById('results').style.display='block';if(!res.length){document.getElementById('count').textContent=allData?'0 uploaded rows':'0 results';document.getElementById('banner').innerHTML='<div class="empty">'+(allData?'No '+cname(current)+' data is loaded yet.':'No results found for "'+q+'".')+'</div>';document.getElementById('thead').innerHTML='';document.getElementById('tbody').innerHTML='';return}const zones=[...new Set(res.map(r=>Number(r.zone)))].sort((a,b)=>a-b),hasNo=res.some(r=>r.noService),hasZone4=zones.includes(4);let head=allData?cname(current)+' Uploaded Data':'Multiple zones matched',text=allData?'All uploaded rows are visible below. Use the search box to filter by postcode, place name, or zone digit.':'Zones found: '+zones.map(z=>'Zone '+z).join(', ')+'.',cls='';if(!allData&&zones.length===1){head='Zone '+zones[0];text='All matching rows are in Zone '+zones[0]+' for '+cname(current)+'.';cls=' zone'+zones[0]}let html='<div class="banner'+cls+'"><h3>'+head+'</h3><p>'+text+'</p>'+(hasZone4?'<div class="warnbox remote">'+ZONE4_REMOTE_NOTE+'</div>':'')+(hasNo?'<div class="warnbox">Some matching rows are marked as No Service in your Excel file.</div>':'')+'</div>';document.getElementById('banner').innerHTML=html;document.getElementById('count').textContent=allData?'Showing all '+res.length+' uploaded '+cname(current)+' row'+(res.length===1?'':'s')+'.':'Showing '+res.length+' result'+(res.length===1?'':'s')+' for "'+q+'".';if(current==='au'){document.getElementById('thead').innerHTML='<th>Postcode</th><th>Suburb</th><th>Zone</th><th>Status</th>';document.getElementById('tbody').innerHTML=res.map(r=>'<tr><td><span class="code">'+r.postcode+'</span></td><td>'+r.suburb+'</td><td><span class="zone"><span class="dot" style="background:'+color(r.zone,r.noService)+'"></span>Zone '+r.zone+'</span></td><td>'+statusTag(r)+'</td></tr>').join('')}else{document.getElementById('thead').innerHTML='<th>Postcode</th><th>Town</th><th>Zone</th><th>Status</th>';document.getElementById('tbody').innerHTML=res.map(r=>'<tr><td><span class="code">'+r.postcode+'</span></td><td>'+r.town+'</td><td><span class="zone"><span class="dot" style="background:'+color(r.zone,false)+'"></span>Zone '+r.zone+'</span></td><td>'+statusTag(r)+'</td></tr>').join('')}}
+function clearSearch(){document.getElementById('search-input').value='';document.getElementById('results').style.display='none';document.getElementById('banner').innerHTML='';document.getElementById('thead').innerHTML='';document.getElementById('tbody').innerHTML='';onInput()}
+function init(){loadSaved().then(()=>{updateCard('au');updateCard('nz');current=au.length?'au':nz.length?'nz':'au';adminUnlocked=!getPassHash();document.getElementById('tab-au').classList.toggle('active',current==='au');document.getElementById('tab-nz').classList.toggle('active',current==='nz');updateLockUi();updateSearchUi();clearSearch()})}
+init();
+</script>
+<script src="app.js"></script>
+</body>
+</html>
