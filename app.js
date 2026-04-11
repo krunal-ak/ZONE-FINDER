@@ -3,10 +3,10 @@ const DEFAULT_ADMIN_HASH='';
 const PUBLIC_MODE_KEY='deep-zone-public-mode';
 let isPublicMode=false;
 const PUBLIC_DATA_FILES={
-au:['data/australia.xlsx','data/Australia.xlsx','data/australia.xls','data/Australia.xls'],
-nz:['data/newzealand.xlsx','data/new-zealand.xlsx','data/newzealand.xls','data/new-zealand.xls','data/nz.xlsx','data/nz.xls'],
-us:['data/usa.xlsx','data/us.xlsx','data/USA.xlsx','data/usa.xls','data/us.xls','data/USA.xls'],
-ca:['data/canada.xlsx','data/Canada.xlsx','data/canada.xls','data/Canada.xls','data/ca.xlsx','data/ca.xls']
+au:['australia.xlsx','Australia.xlsx','australia.xls','Australia.xls','data/australia.xlsx','data/Australia.xlsx','data/australia.xls','data/Australia.xls'],
+nz:['newzealand.xlsx','new-zealand.xlsx','newzealand.xls','new-zealand.xls','nz.xlsx','nz.xls','data/newzealand.xlsx','data/new-zealand.xlsx','data/newzealand.xls','data/new-zealand.xls','data/nz.xlsx','data/nz.xls'],
+us:['usa.xlsx','us.xlsx','USA.xlsx','usa.xls','us.xls','USA.xls','data/usa.xlsx','data/us.xlsx','data/USA.xlsx','data/usa.xls','data/us.xls','data/USA.xls'],
+ca:['canada.xlsx','Canada.xlsx','canada.xls','Canada.xls','ca.xlsx','ca.xls','data/canada.xlsx','data/Canada.xlsx','data/canada.xls','data/Canada.xls','data/ca.xlsx','data/ca.xls']
 };
 const COUNTRY_ORDER=['au','nz','us','ca'];
 const ZONE_COLORS={1:'#22c55e',2:'#3b82f6',3:'#8b5cf6',4:'#ef4444',5:'#f97316',6:'#14b8a6',7:'#eab308',8:'#f43f5e'};
